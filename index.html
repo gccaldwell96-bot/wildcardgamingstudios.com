@@ -57,6 +57,18 @@
   .pill.live{background:var(--neon);border-color:var(--neon);color:var(--ink);text-decoration:none;
     box-shadow:0 0 16px rgba(43,255,116,.45)}
   .pill.live:hover{background:#6dffa0}
+  .follow{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+  .follow a{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:10px;border:1px solid rgba(43,255,116,.28);
+    background:rgba(43,255,116,.05);color:#d8f5e2;text-decoration:none;font:600 13px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+  .follow a:hover{border-color:var(--neon);box-shadow:0 0 14px rgba(43,255,116,.3);color:#fff}
+  .follow svg{width:16px;height:16px;fill:currentColor;flex:none}
+  .socials{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .social{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);
+    color:var(--text);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+  .social:hover{border-color:rgba(43,255,116,.6);box-shadow:0 0 22px rgba(43,255,116,.15)}
+  .social svg{width:26px;height:26px;fill:var(--neon);flex:none;filter:drop-shadow(0 0 6px rgba(43,255,116,.5))}
+  .social b{display:block;font:700 15px/1.2 var(--cond);letter-spacing:.12em;text-transform:uppercase}
+  .social span{color:var(--muted);font-size:14px}
   .links{font-size:14px;color:var(--muted)}
   .links a{color:#bfe9cd}
 
@@ -69,6 +81,11 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.4 1.3V6.6a4.6 4.6 0 0 1-4.4-4.6z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.8A3.1 3.1 0 1 1 15.1 12 3.1 3.1 0 0 1 12 15.1zM17.9 5a1.1 1.1 0 1 0 1.1 1.1A1.1 1.1 0 0 0 17.9 5zM12 2.2c-2.7 0-3 0-4 .1C4.9 2.4 2.4 4.9 2.3 8c-.1 1-.1 1.3-.1 4s0 3 .1 4c.1 3.1 2.6 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.1-.1 5.6-2.6 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4C21.6 4.9 19.1 2.4 16 2.3c-1-.1-1.3-.1-4-.1zm0 1.6c2.6 0 2.9 0 4 .1 2.2.1 3.9 1.8 4 4 .1 1.1.1 1.4.1 4s0 2.9-.1 4c-.1 2.2-1.8 3.9-4 4-1.1.1-1.4.1-4 .1s-2.9 0-4-.1c-2.2-.1-3.9-1.8-4-4-.1-1.1-.1-1.4-.1-4s0-2.9.1-4c.1-2.2 1.8-3.9 4-4 1.1-.1 1.4-.1 4-.1z"/></symbol>
+</svg>
 <header class="hero">
   <img src="img/hero-banner.jpg" alt="Wild Card Games logo: a burnt playing card with a neon green W" width="1920" height="1080">
 </header>
@@ -88,6 +105,11 @@
             <a class="pill live" href="https://apps.apple.com/us/app/derby-dynasty/id6848832860">Download on the App Store</a>
             <span class="pill">Android · soon</span><span class="pill">TikTok · soon</span>
           </div>
+          <div class="follow">
+            <a href="https://www.tiktok.com/@horse.derby"><svg><use href="#i-tiktok"/></svg>TikTok</a>
+            <a href="https://www.youtube.com/@WildCardGamesHQ"><svg><use href="#i-youtube"/></svg>YouTube</a>
+            <a href="https://www.instagram.com/horsederby.wcg"><svg><use href="#i-instagram"/></svg>Instagram</a>
+          </div>
           <div class="links">
             <a href="https://gccaldwell96-bot.github.io/derby-dynasty/privacy.html">Privacy</a> ·
             <a href="https://gccaldwell96-bot.github.io/derby-dynasty/support.html">Support</a> ·
@@ -101,6 +123,11 @@
           <h3>Power Surge</h3>
           <p>An idle RPG: your hero fights on their own while you collect loot, evolve powers and take on bosses.</p>
           <div class="tags"><span class="pill">TikTok · soon</span></div>
+          <div class="follow">
+            <a href="https://www.tiktok.com/@power.surge24"><svg><use href="#i-tiktok"/></svg>TikTok</a>
+            <a href="https://www.youtube.com/@WildCardGamesHQ"><svg><use href="#i-youtube"/></svg>YouTube</a>
+            <a href="https://www.instagram.com/powersurge.wcg"><svg><use href="#i-instagram"/></svg>Instagram</a>
+          </div>
           <div class="links">
             <a href="https://gccaldwell96-bot.github.io/Leveling-Game/legal/privacy.html">Privacy</a> ·
             <a href="https://gccaldwell96-bot.github.io/Leveling-Game/legal/terms.html">Terms</a>
@@ -108,13 +135,27 @@
         </div>
       </article>
       <article class="game">
-        <img src="img/gatebreaker.jpg" alt="Gatebreaker: a ghoul from the game">
+        <img src="img/gatebreaker.jpg" alt="Gatebreaker: a broken iron gate with blue energy">
         <div>
           <h3>Gatebreaker</h3>
           <p>A dark-fantasy action RPG: break through the gates, fight monstrous bosses and grow stronger with every dungeon.</p>
           <div class="tags"><span class="pill">PC · in development</span></div>
+          <div class="follow">
+            <a href="https://www.tiktok.com/@gatebreaker.wcg"><svg><use href="#i-tiktok"/></svg>TikTok</a>
+            <a href="https://www.youtube.com/@WildCardGamesHQ"><svg><use href="#i-youtube"/></svg>YouTube</a>
+          </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Follow us</h2>
+    <div class="socials">
+      <a class="social" href="https://www.youtube.com/@WildCardGamesHQ"><svg><use href="#i-youtube"/></svg><div><b>YouTube</b><span>@WildCardGamesHQ · all our games</span></div></a>
+      <a class="social" href="https://www.tiktok.com/@gatebreaker.wcg"><svg><use href="#i-tiktok"/></svg><div><b>Gatebreaker</b><span>TikTok @gatebreaker.wcg</span></div></a>
+      <a class="social" href="https://www.tiktok.com/@horse.derby"><svg><use href="#i-tiktok"/></svg><div><b>Derby Dynasty</b><span>TikTok @horse.derby</span></div></a>
+      <a class="social" href="https://www.tiktok.com/@power.surge24"><svg><use href="#i-tiktok"/></svg><div><b>Power Surge</b><span>TikTok @power.surge24</span></div></a>
     </div>
   </section>
 
