@@ -5,55 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wild Card Games</title>
 <meta name="description" content="Wild Card Games is an independent game studio making Derby Dynasty, Power Surge and Gatebreaker.">
-<link rel="icon" href="img/derby-dynasty.png">
+<meta property="og:title" content="Wild Card Games">
+<meta property="og:description" content="Independent game studio. Derby Dynasty is out now on the App Store.">
+<meta property="og:image" content="https://wildcardgamingstudios.com/img/og-image.jpg">
+<meta property="og:url" content="https://wildcardgamingstudios.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0909">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800;6..96,900&family=Saira+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#16122a;--card:#211b3d;--line:#3e3872;--text:#ece8ff;--muted:#b9b2dc;--gold:#ffd24a;--link:#9ad0ff}
+  /* Brand: neon green #2BFF74, ink black #0C0909, dark purple #16122A.
+     Display serif stands in for Bodoni MT Black, condensed sans for Agency FB (see 7 Brand and logo/README.txt). */
+  :root{--neon:#2BFF74;--neon-dim:#1ecb5b;--ink:#0C0909;--purple:#16122A;--panel:#121414;--line:#1f3a2a;
+    --text:#e9efe9;--muted:#9fb3a6;--display:"Bodoni Moda","Bodoni MT Black",Didot,Georgia,serif;
+    --cond:"Saira Condensed","Agency FB","Arial Narrow",sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#4a2f8a 0%,#2b1f5c 40%,var(--bg) 80%) fixed,var(--bg);
-    color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  main{max-width:760px;margin:0 auto;padding:56px 16px 40px}
-  header{text-align:center;margin-bottom:40px}
-  .mark{font-size:44px;line-height:1}
-  h1{font-size:40px;line-height:1.1;margin:10px 0 8px;font-weight:900;letter-spacing:-.5px}
-  h1 span{color:var(--gold)}
-  .tag{color:var(--muted);margin:0;font-size:18px}
-  h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
-  .games{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .game{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:16px;align-items:flex-start}
-  .game img{width:84px;height:84px;border-radius:20px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.4);image-rendering:pixelated}
-  .game h3{margin:2px 0 4px;font-size:20px}
-  .game p{margin:0 0 10px;color:var(--muted);font-size:15px}
-  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#2f2858;color:var(--gold);margin:0 6px 6px 0}
-  .pill.live{background:#ffd24a;color:#16122a;text-decoration:none}
-  .pill.live:hover{background:#ffe27a}
-  .links{font-size:14px}
-  a{color:var(--link)}
-  section{margin-top:40px}
-  .contact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-  footer{margin-top:48px;text-align:center;color:var(--muted);font-size:13px}
+  html{background:var(--ink)}
+  body{margin:0;color:var(--text);font:16px/1.6 var(--body);background:
+    radial-gradient(60% 40% at 50% 0%,rgba(43,255,116,.07),transparent 70%),
+    radial-gradient(80% 60% at 50% 100%,rgba(22,18,42,.9),transparent 70%),var(--ink)}
+  a{color:var(--neon)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* hero: the "Embers" banner from the brand kit, logo already composed in it */
+  .hero{position:relative;height:clamp(300px,56vw,620px);overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--ink))}
+  .tagline{position:relative;z-index:1;text-align:center;margin:-56px auto 0;padding:0 16px;
+    font:600 clamp(15px,2.2vw,20px)/1.3 var(--cond);letter-spacing:.32em;text-transform:uppercase;color:var(--neon);
+    text-shadow:0 0 12px rgba(43,255,116,.55)}
+
+  main{max-width:1040px;margin:0 auto;padding:48px 16px 24px}
+  h2{font:700 15px/1 var(--cond);letter-spacing:.42em;text-transform:uppercase;color:var(--neon);margin:0 0 20px;
+    display:flex;align-items:center;gap:14px;text-shadow:0 0 10px rgba(43,255,116,.45)}
+  h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--neon),transparent);opacity:.6}
+
+  .games{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .game{background:linear-gradient(180deg,#151818,var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;
+    display:flex;flex-direction:column;gap:14px;align-items:flex-start;transition:border-color .2s,box-shadow .2s}
+  .game:hover{border-color:rgba(43,255,116,.55);box-shadow:0 0 0 1px rgba(43,255,116,.15),0 0 28px rgba(43,255,116,.12)}
+  .game img{width:88px;height:88px;border-radius:20px;flex:none;box-shadow:0 8px 22px rgba(0,0,0,.6)}
+  .game img.pixel{image-rendering:pixelated}
+  .game h3{margin:0 0 6px;font:900 24px/1.1 var(--display);letter-spacing:.01em}
+  .game p{margin:0 0 12px;color:var(--muted);font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .pill{font:600 13px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px;
+    border:1px solid rgba(43,255,116,.35);color:#bfe9cd}
+  .pill.live{background:var(--neon);border-color:var(--neon);color:var(--ink);text-decoration:none;
+    box-shadow:0 0 16px rgba(43,255,116,.45)}
+  .pill.live:hover{background:#6dffa0}
+  .links{font-size:14px;color:var(--muted)}
+  .links a{color:#bfe9cd}
+
+  section{margin-top:52px}
+  .contact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center;overflow-wrap:anywhere}
+  .contact img{width:46px;height:auto;flex:none;transform:rotate(-6deg);filter:drop-shadow(0 0 8px rgba(43,255,116,.35))}
+
+  footer{margin:56px 0 28px;text-align:center;color:#6f8577;font:500 13px/1.6 var(--cond);letter-spacing:.2em;text-transform:uppercase}
+  @media (max-width:520px){.game{padding:18px;flex-direction:row}.game img{width:72px;height:72px;border-radius:16px}.tagline{margin-top:-36px;letter-spacing:.22em}}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="mark" aria-hidden="true">🃏</div>
-    <h1>Wild Card <span>Games</span></h1>
-    <p class="tag">An independent game studio making mobile and PC games.</p>
-  </header>
+<header class="hero">
+  <img src="img/hero-banner.jpg" alt="Wild Card Games logo: a burnt playing card with a neon green W" width="1920" height="1080">
+</header>
+<h1 class="sr">Wild Card Games</h1>
+<p class="tagline">Independent game studio · mobile &amp; PC</p>
 
-  <section>
+<main>
+  <section style="margin-top:0">
     <h2>Our games</h2>
     <div class="games">
       <article class="game">
-        <img src="img/derby-dynasty.png" alt="Derby Dynasty icon">
+        <img class="pixel" src="img/derby-dynasty.png" alt="Derby Dynasty icon">
         <div>
           <h3>Derby Dynasty</h3>
           <p>Breed, train and race horses month by month, beat five rival stables and chase the Triple Crown.</p>
-          <a class="pill live" href="https://apps.apple.com/us/app/derby-dynasty/id6848832860">📱 Download on the App Store</a><span class="pill">Android · coming soon</span><span class="pill">TikTok · coming soon</span>
+          <div class="tags">
+            <a class="pill live" href="https://apps.apple.com/us/app/derby-dynasty/id6848832860">Download on the App Store</a>
+            <span class="pill">Android · soon</span><span class="pill">TikTok · soon</span>
+          </div>
           <div class="links">
-            <a href="https://gccaldwell96-bot.github.io/derby-dynasty/privacy.html">Privacy Policy</a> ·
+            <a href="https://gccaldwell96-bot.github.io/derby-dynasty/privacy.html">Privacy</a> ·
             <a href="https://gccaldwell96-bot.github.io/derby-dynasty/support.html">Support</a> ·
-            <a href="https://gccaldwell96-bot.github.io/Leveling-Game/legal/derby/terms.html">TikTok Terms</a>
+            <a href="https://gccaldwell96-bot.github.io/Leveling-Game/legal/derby/terms.html">TikTok terms</a>
           </div>
         </div>
       </article>
@@ -62,19 +100,19 @@
         <div>
           <h3>Power Surge</h3>
           <p>An idle RPG: your hero fights on their own while you collect loot, evolve powers and take on bosses.</p>
-          <span class="pill">TikTok · coming soon</span>
+          <div class="tags"><span class="pill">TikTok · soon</span></div>
           <div class="links">
-            <a href="https://gccaldwell96-bot.github.io/Leveling-Game/legal/privacy.html">Privacy Policy</a> ·
-            <a href="https://gccaldwell96-bot.github.io/Leveling-Game/legal/terms.html">Terms of Service</a>
+            <a href="https://gccaldwell96-bot.github.io/Leveling-Game/legal/privacy.html">Privacy</a> ·
+            <a href="https://gccaldwell96-bot.github.io/Leveling-Game/legal/terms.html">Terms</a>
           </div>
         </div>
       </article>
       <article class="game">
-        <img src="img/gatebreaker.jpg" alt="Gatebreaker: a ghoul from the game" style="image-rendering:auto">
+        <img src="img/gatebreaker.jpg" alt="Gatebreaker: a ghoul from the game">
         <div>
           <h3>Gatebreaker</h3>
           <p>A dark-fantasy action RPG: break through the gates, fight monstrous bosses and grow stronger with every dungeon.</p>
-          <span class="pill">PC · in development</span>
+          <div class="tags"><span class="pill">PC · in development</span></div>
         </div>
       </article>
     </div>
@@ -83,8 +121,9 @@
   <section>
     <h2>Contact</h2>
     <div class="contact">
-      Questions, feedback or a problem with one of our games? Email
-      <a href="mailto:support@wildcardgamingstudios.com">support@wildcardgamingstudios.com</a>.
+      <img src="img/card.png" alt="" width="120" height="153">
+      <div>Questions, feedback or a problem with one of our games? Email
+        <a href="mailto:support@wildcardgamingstudios.com">support@wildcardgamingstudios.com</a>.</div>
     </div>
   </section>
 
