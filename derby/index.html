@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Derby Dynasty: Free Horse Racing Game for iPhone</title>
+<meta name="description" content="Buy a foal, train it, breed Legends and chase the Triple Crown. Derby Dynasty is free on the App Store.">
+<meta name="apple-itunes-app" content="app-id=6848832860">
+<link rel="canonical" href="https://wildcardgamingstudios.com/derby/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Derby Dynasty: Free Horse Racing Game">
+<meta property="og:description" content="Buy a foal, train it, breed Legends and chase the Triple Crown. Free on the App Store.">
+<meta property="og:image" content="https://wildcardgamingstudios.com/derby/img/trailer.jpg">
+<meta property="og:url" content="https://wildcardgamingstudios.com/derby/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1138">
+<link rel="icon" type="image/png" href="../img/derby-dynasty.png">
+<style>
+  :root{--bg:#140d2b;--panel:#21163f;--line:#3a2a68;--gold:#ffd04a;--text:#f5f1ff;--muted:#c0b4e0;
+    --sans:-apple-system,"Segoe UI",system-ui,Roboto,sans-serif}
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0;color:var(--text);font:17px/1.55 var(--sans);
+    background:radial-gradient(90% 520px at 50% 0,#4a2a86,transparent 75%),var(--bg);
+    padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  a{color:var(--gold)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  .hero{display:grid;gap:22px;padding-top:26px}
+  .title{display:flex;align-items:center;gap:14px}
+  .title img{width:76px;height:76px;border-radius:18px;image-rendering:pixelated;flex:none}
+  h1{margin:0;font-weight:900;font-size:clamp(30px,8.4vw,52px);line-height:1.02;letter-spacing:-.02em}
+  .lead{margin:14px 0 18px;font-size:19px;line-height:1.45;text-wrap:pretty}
+  .cta{display:block;text-align:center;text-decoration:none;background:var(--gold);color:#23120a;font-weight:800;
+    font-size:19px;line-height:1.2;padding:17px 22px;border-radius:14px}
+  .cta:hover{background:#ffdd77}
+  .fine{margin:10px 0 0;font-size:14px;color:var(--muted)}
+  .video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:2px solid var(--gold);border-radius:14px;
+    overflow:hidden;background:#000;cursor:pointer}
+  .video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+  .play{position:absolute;left:14px;bottom:14px;background:rgba(20,13,43,.92);color:#fff;font:700 15px/1 var(--sans);
+    padding:12px 15px;border-radius:10px}
+  h2{margin:54px 0 16px;font-size:27px;line-height:1.15;font-weight:900;letter-spacing:-.01em}
+  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 8px}
+  .shots img{width:min(66vw,240px);height:auto;border-radius:16px;scroll-snap-align:center;flex:none;display:block}
+  .facts{display:grid;gap:22px;margin:0}
+  .facts dt{font-weight:800;font-size:19px}
+  .facts dd{margin:3px 0 0;color:var(--muted)}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  .bar{position:fixed;inset:auto 0 0 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--bg);
+    border-top:1px solid var(--line);visibility:hidden}
+  .bar.on{visibility:visible}
+  a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media (min-width:800px){
+    .hero{grid-template-columns:1fr 1.25fr;align-items:center;gap:44px;padding-top:64px}
+    .cta{display:inline-block}
+    .shots{margin:0;padding:0 0 8px;justify-content:space-between}
+    .shots img{width:calc(25% - 11px)}
+    .facts{grid-template-columns:repeat(2,1fr);gap:28px 44px}
+    .bar{display:none}
+    body{padding-bottom:20px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="title">
+        <img src="../img/derby-dynasty.png" alt="" width="76" height="76">
+        <h1>Derby Dynasty</h1>
+      </div>
+      <p class="lead">Buy a skinny foal. Train it. Breed a legend. Win the Golden Derby.</p>
+      <a class="cta" id="get" href="https://apps.apple.com/us/app/derby-dynasty/id6848832860">Download on the App Store</a>
+      <p class="fine">Free on iPhone. Optional ads and in-app purchases. Android is coming.</p>
+    </div>
+    <button class="video" id="video" type="button" aria-label="Play the Derby Dynasty trailer">
+      <img src="img/trailer.jpg" alt="Pixel art horses racing in Derby Dynasty" width="1280" height="720">
+      <span class="play">▶ Watch the trailer</span>
+    </button>
+  </section>
+
+  <h2>See the game</h2>
+  <div class="shots" tabindex="0" role="group" aria-label="Game screenshots">
+    <img src="img/race.jpg" alt="A race in progress, with your horse marked by name" width="600" height="735">
+    <img src="img/ranch.jpg" alt="The ranch, with the stable list and the End Month button" width="600" height="735">
+    <img src="img/breed.jpg" alt="Choosing a stallion to breed with" width="600" height="735">
+    <img src="img/horse.jpg" alt="A horse's page, with its parents, record and family tree" width="600" height="735">
+  </div>
+
+  <h2>How it plays</h2>
+  <dl class="facts">
+    <div><dt>Start with two horses</dt><dd>You get $30K of in-game money and a small stable. Pick who trains, rests, races or breeds, then press End Month.</dd></div>
+    <div><dt>Watch every race</dt><dd>Sprints, miles and long routes, from small handicaps up to the Golden Derby and the Triple Crown.</dd></div>
+    <div><dt>Breed better foals</dt><dd>Foals inherit from both parents and can turn out even better. Keep going and you can breed a Legend.</dd></div>
+    <div><dt>Play at your own pace</dt><dd>No timers and no energy. Time only moves when you press End Month.</dd></div>
+  </dl>
+
+  <footer>
+    <p>Made by <a href="../">Wild Card Games</a> · <a href="https://gccaldwell96-bot.github.io/derby-dynasty/support.html">Support</a> · <a href="https://gccaldwell96-bot.github.io/derby-dynasty/privacy.html">Privacy</a></p>
+  </footer>
+</main>
+<div class="bar" id="bar"><a class="cta" href="https://apps.apple.com/us/app/derby-dynasty/id6848832860">Download on the App Store</a></div>
+<script>
+  // YouTube loads only after a tap, so the page opens fast on a phone.
+  document.getElementById('video').addEventListener('click', function () {
+    var box = document.createElement('div'), f = document.createElement('iframe');
+    box.className = 'video';
+    f.src = 'https://www.youtube-nocookie.com/embed/mJG0OLuWIWk?autoplay=1&playsinline=1&rel=0';
+    f.title = 'Derby Dynasty trailer';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.appendChild(f);
+    this.replaceWith(box);
+  });
+  // The bottom button shows once the first one has scrolled away.
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    document.getElementById('bar').classList.toggle('on', !e[0].isIntersecting);
+  }).observe(document.getElementById('get'));
+</script>
+</body>
+</html>
