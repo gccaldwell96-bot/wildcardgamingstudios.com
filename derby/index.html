@@ -61,6 +61,23 @@
     body{padding-bottom:20px}
   }
 </style>
+<script>
+  // Meta pixel: counts visits and App Store taps so we can see which ads work. Off for visitors in Europe,
+  // for browsers that send a privacy signal, and for anyone who opted out in the footer.
+  window.adPixel = (function () {
+    var off = false, tz = '';
+    try { off = localStorage.getItem('no-ad-tracking') === '1'; } catch (e) {}
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (off || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || !tz || /^(Europe|Atlantic|Arctic)\//.test(tz)) return false;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set', 'autoConfig', false, '4598277447152679'); // no automatic button or page-text collection
+    fbq('init', '4598277447152679');
+    fbq('track', 'PageView');
+    return true;
+  })();
+</script>
 </head>
 <body>
 <main class="wrap">
@@ -97,7 +114,7 @@
   </dl>
 
   <footer>
-    <p>Made by <a href="../">Wild Card Games</a> · <a href="https://gccaldwell96-bot.github.io/derby-dynasty/support.html">Support</a> · <a href="https://gccaldwell96-bot.github.io/derby-dynasty/privacy.html">Privacy</a></p>
+    <p>Made by <a href="../">Wild Card Games</a> · <a href="https://gccaldwell96-bot.github.io/derby-dynasty/support.html">Support</a> · <a href="https://gccaldwell96-bot.github.io/derby-dynasty/privacy.html">Privacy</a> · <a href="#" id="noads">Don't track my visit for ads</a></p>
   </footer>
 </main>
 <div class="bar" id="bar"><a class="cta" href="https://apps.apple.com/us/app/derby-dynasty/id6848832860">Download on the App Store</a></div>
@@ -113,6 +130,20 @@
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     box.appendChild(f);
     this.replaceWith(box);
+  });
+  // Count App Store button taps for our ads.
+  document.querySelectorAll('a.cta').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.adPixel) fbq('trackCustom', 'AppStoreClick'); });
+  });
+  document.getElementById('noads').addEventListener('click', function (e) {
+    e.preventDefault();
+    try { localStorage.setItem('no-ad-tracking', '1'); } catch (x) {}
+    ['_fbp', '_fbc'].forEach(function (c) {
+      document.cookie = c + '=; Max-Age=0; path=/; domain=.wildcardgamingstudios.com';
+    });
+    if (window.adPixel) fbq('consent', 'revoke');
+    window.adPixel = false;
+    this.replaceWith('Ad tracking is off on this browser');
   });
   // The bottom button shows once the first one has scrolled away.
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
