@@ -77,6 +77,15 @@
     fbq('track', 'PageView');
     return true;
   })();
+  // Google Ads tag: same rules, and only for visitors who came from one of our Google ads. Counts App Store taps, no personalized ads.
+  window.googleTap = 'AW-18651310891/m8lCCL2MrdQdEKvW0b1F';
+  if (window.adPixel && (/[?&](gclid|gbraid|wbraid|utm_source=google)\b/i.test(location.search) || /(^|; )_gcl_(aw|gb)=/.test(document.cookie))) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'AW-18651310891', { allow_ad_personalization_signals: false });
+    (function (g) { g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18651310891'; document.head.appendChild(g); })(document.createElement('script'));
+  }
 </script>
 </head>
 <body>
@@ -143,15 +152,17 @@
     if (APPLE_PT) a.href += '?pt=' + APPLE_PT + '&ct=' + from + '&mt=8';
     a.addEventListener('click', function () {
       if (window.adPixel) fbq('trackCustom', 'AppStoreClick', { ad: from, button: a.id === 'get' ? 'top' : 'bottom_bar' });
+      if (window.adPixel && window.gtag) gtag('event', 'conversion', { send_to: window.googleTap, value: 1.0, currency: 'USD', transport_type: 'beacon' });
     });
   });
   document.getElementById('noads').addEventListener('click', function (e) {
     e.preventDefault();
     try { localStorage.setItem('no-ad-tracking', '1'); } catch (x) {}
-    ['_fbp', '_fbc'].forEach(function (c) {
+    ['_fbp', '_fbc', '_gcl_au', '_gcl_aw', '_gcl_gb'].forEach(function (c) {
       document.cookie = c + '=; Max-Age=0; path=/; domain=.wildcardgamingstudios.com';
     });
     if (window.adPixel) fbq('consent', 'revoke');
+    window['ga-disable-AW-18651310891'] = true;
     window.adPixel = false;
     this.replaceWith('Ad tracking is off on this browser');
   });
