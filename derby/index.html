@@ -131,9 +131,19 @@
     box.appendChild(f);
     this.replaceWith(box);
   });
-  // Count App Store button taps for our ads.
+  // Count App Store button taps for our ads, with the ad's name (utm_content in its link) and which button was tapped.
+  // Meta links without a name are the first broad ad.
+  var APPLE_PT = ''; // provider token from App Store Connect; once filled in, Apple counts downloads per ad too
+  var from = (function () {
+    var q; try { q = new URLSearchParams(location.search); } catch (e) { return 'unknown'; }
+    var name = (q.get('utm_content') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+    return name || (q.get('fbclid') ? 'broad_or_untagged' : 'no_ad');
+  })();
   document.querySelectorAll('a.cta').forEach(function (a) {
-    a.addEventListener('click', function () { if (window.adPixel) fbq('trackCustom', 'AppStoreClick'); });
+    if (APPLE_PT) a.href += '?pt=' + APPLE_PT + '&ct=' + from + '&mt=8';
+    a.addEventListener('click', function () {
+      if (window.adPixel) fbq('trackCustom', 'AppStoreClick', { ad: from, button: a.id === 'get' ? 'top' : 'bottom_bar' });
+    });
   });
   document.getElementById('noads').addEventListener('click', function (e) {
     e.preventDefault();
