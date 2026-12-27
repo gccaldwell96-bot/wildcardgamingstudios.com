@@ -62,7 +62,7 @@
   }
 </style>
 <script>
-  // Meta pixel: counts visits and App Store taps so we can see which ads work. Off for visitors in Europe,
+  // Meta pixel: counts visits, stays, trailer plays and App Store taps so we can see which ads work. Off for visitors in Europe,
   // for browsers that send a privacy signal, and for anyone who opted out in the footer.
   window.adPixel = (function () {
     var off = false, tz = '';
@@ -148,6 +148,11 @@
     var name = (q.get('utm_content') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
     return name || (q.get('fbclid') ? 'broad_or_untagged' : 'no_ad');
   })();
+  // More counts by ad name: who arrived, who stayed 10 seconds, who played the trailer. Same rules as above: nothing is sent when adPixel is off.
+  function count(name, extra) { if (window.adPixel) fbq('trackCustom', name, Object.assign({ ad: from }, extra || {})); }
+  count('AdVisit');
+  setTimeout(function () { if (!document.hidden) count('Stayed10s'); }, 10000);
+  document.getElementById('video').addEventListener('click', function () { count('TrailerPlay'); });
   document.querySelectorAll('a.cta').forEach(function (a) {
     if (APPLE_PT) a.href += '?pt=' + APPLE_PT + '&ct=' + from + '&mt=8';
     a.addEventListener('click', function () {
